@@ -314,7 +314,8 @@
       <h2 class="sec-title">お知らせ</h2>
     </div>
     <div class="news-list reveal" id="newsList"><!-- news:begin（tools/sync_news.py が news.json から自動生成。ここは直接編集せず news.json を直して再実行） -->
-<div class="news-item"><span class="date">2026.11.08</span><span class="cat">お知らせ</span><a class="title" href="https://tojormo.com/info/Info_GrassCutter20261123.pdf">2026年11月23日 ラジコン草刈機体験会</a></div>
+<div class="news-item"><span class="date">2026.11.30</span><span class="cat">お知らせ</span><a class="title" href="https://www.instagram.com/p/DghZN1SEha1/?utm_source=ig_web_copy_link&amp;jplx=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">2026年11月30日 加西農業改良普及センター様と土壌断面調査を実施しました！</a></div>
+<div class="news-item"><span class="date">2026.11.23</span><span class="cat">お知らせ</span><a class="title" href="https://www.instagram.com/p/DgJA2-fko2u/?bqrl=MW9obGt2aXB1czFwcA==">2026年11月23日 ラジコン草刈機体験会を実施しました！</a></div>
 <div class="news-item"><span class="date">2026.11.07</span><span class="cat">お知らせ</span><a class="title" href="https://www.instagram.com/p/Dfdg-t4En1I/?utm_source=ig_web_copy_link&amp;obrf=MzRlODBiNWFlZA==&amp;srtk=MzRlODBiNWFlZA==">2026年11月7日 ㈱岡本営農互助会主催の芋掘り大会を実施いたしました！</a></div>
 <div class="news-item"><span class="date">2026.10.20</span><span class="cat">お知らせ</span><a class="title" href="https://store.yamadanishiki.com">兵庫県加東市東条地区のブランド米「とうじょう米」のブランドサイトを公開しました。</a></div>
 <div class="news-item"><span class="date">2026.10.19</span><span class="cat">お知らせ</span><a class="title" href="https://www.city.kato.lg.jp/kakukanogoannai/sangyoushinkoubu/noseika/noseikakari/18167.html">「とうじょうRMO」の「農村型地域運営組織（農村RMO）」採択が加東市Webサイトに公開されました。</a></div>
@@ -463,8 +464,8 @@ play();
 /* お知らせ（news.json） */
 fetch('news.json').then(r=>r.json()).then(items=>{
   document.getElementById('newsList').innerHTML=items.map(n=>{
-    const d=new Date(n.date);
-    const date=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+    /* new Date('YYYY-MM-DD') はUTC扱いになり、端末のタイムゾーン次第で1日ズレるため、文字列をそのまま整形する */
+    const date=String(n.date).slice(0,10).replace(/-/g,'.');
     const title=n.url?`<a class="title" href="${n.url}">${n.title}</a>`:`<span class="title">${n.title}</span>`;
     return `<div class="news-item"><span class="date">${date}</span><span class="cat">${n.category}</span>${title}</div>`;
   }).join('');
