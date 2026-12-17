@@ -148,6 +148,7 @@ header.scrolled .logo-mark{width:38px;height:38px;}
 .news-item a.title:hover{color:var(--green);}
 /* ---------- コンテンツ ナビ ---------- */
 .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.menu-grid--3{grid-template-columns:repeat(3,1fr);}
 /* 画像の上に文字を重ね、ヒーロー同様のグラデーション網掛けで文字をはっきりさせる */
 .menu-card{position:relative;display:block;border-radius:12px;overflow:hidden;
   aspect-ratio:3/4;background:var(--gray);
