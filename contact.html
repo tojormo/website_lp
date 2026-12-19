@@ -46,22 +46,22 @@
 <style>
 /* =========================================================
    お問合せページ：自作フォーム（送信先は Googleフォーム）
-   囲みを使わないシンプルな見た目（入力欄は下線のみ）
+   囲みを使わないシンプルな見た目（入力欄だけ四角で囲む）
    ========================================================= */
 .cform{max-width:none;margin-top:4px;}
 .cform label{margin-bottom:30px;}
 .cform .req,.cform .opt{margin-left:8px;font-size:.72rem;font-weight:500;}
 .cform .req{color:var(--green,#2f7a43);}
 .cform .opt{color:var(--ink-soft,#5f6a63);}
-.cform input,.cform textarea{margin-top:4px;padding:10px 0;border:0;border-bottom:1px solid #c9cdc6;border-radius:0;
-  background:transparent;font-size:.95rem;transition:border-color .3s;}
-.cform input:focus,.cform textarea:focus{border-bottom-color:var(--green,#2f7a43);}
+.cform input,.cform textarea{margin-top:8px;padding:12px 14px;border:1px solid #c9cdc6;border-radius:6px;
+  background:#fff;font-size:.95rem;transition:border-color .3s;}
+.cform input:focus,.cform textarea:focus{border-color:var(--green,#2f7a43);}
 .cform textarea{min-height:140px;}
 .cform input::placeholder,.cform textarea::placeholder{color:#a9aea7;}
 .cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
 @media(max-width:640px){.cform .row2{grid-template-columns:1fr;}}
 .cform .err{display:none;margin-top:6px;font-size:.8rem;font-weight:500;color:#b3261e;}
-.cform label.invalid input,.cform label.invalid textarea{border-bottom-color:#b3261e;}
+.cform label.invalid input,.cform label.invalid textarea{border-color:#b3261e;}
 .cform label.invalid .err{display:block;}
 .cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 .cform .reply-note{margin:0 0 28px;font-size:.86rem;color:var(--ink-soft,#5f6a63);line-height:1.8;}
@@ -180,7 +180,7 @@
         <div class="row"><b>団体名</b><span>とうじょうRMO</span></div>
         <div class="row"><b>所在地</b><span>〒673-1323 兵庫県加東市岡本247−4</span></div>
         <div class="row"><b>E-mail</b><span><a href="mailto:admin@tojormo.com" style="color:var(--green)">admin@tojormo.com</a></span></div>
-        <div class="row"><b>SNS</b><span><a href="https://www.instagram.com/kato.agri.japan/" target="_blank" rel="noopener" style="color:var(--green)">Instagram @kato.agri.japan</a></span></div>
+        <div class="row"><b>SNS</b><span><a href="https://www.instagram.com/kato.agri.japan/" target="_blank" rel="noopener" style="color:var(--green)">Instagram @kato.agri.japan</a><br><a href="https://lin.ee/p6sXYif" target="_blank" rel="noopener" style="color:var(--green)">公式LINE（友だち追加）</a></span></div>
       </div>
     </div>
     <a href="./" class="back-link">← トップへ戻る</a>
