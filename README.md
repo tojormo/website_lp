@@ -27,10 +27,11 @@ website_lp/
 │   ├── sync_chrome.py … common.js のメニュー・フッター・ファビコン・Clarity計測タグを各HTMLに静的に書き込む
 │   ├── sync_news.py   … news.json のお知らせを index.html に静的に書き込む
 │   └── update_sitemap.py … sitemap.xml の更新日（lastmod）を実際の更新日に合わせる
+├── en/             … 英語ページ（試験運用。yamadanishiki.html／toku-a-district.html。本体からはリンクしない）
 ├── article/        … コラム（検索流入の入り口）
 │   ├── index.html  … コラム一覧（/article/）
 │   ├── article_*.html … 各コラム記事
-│   └── images/     … 記事内の写真（webp＝ページで使用、*-ogp.jpg＝SNS共有用、それ以外の jpg＝元画像として保管）
+│   └── images/     … 記事内の写真（webp＝ページで使用、*-thumb.webp＝カード用の縮小版、*-ogp.jpg＝SNS共有用、それ以外の jpg＝元画像として保管）
 └── images/
     ├── rmo-logo.webp … メニューバーのロゴマーク（favicon.png を縮小したもの。差し替えたら同じ名前で上書き）
     ├── hero1.jpg / hero1.webp … ヒーロー画像①（jpg＝元画像、webp＝ページで使用）
@@ -38,7 +39,9 @@ website_lp/
     ├── hero3.jpg / hero3.webp … ヒーロー画像③（jpg＝元画像、webp＝ページで使用）
     ├── hero4.jpg / hero4.webp … ヒーロー画像④（jpg＝元画像、webp＝ページで使用）
     ├── hero5.jpg / hero5.webp … ヒーロー画像⑤（jpg＝元画像、webp＝ページで使用）
-    └── hero6.jpg / hero6.webp … ヒーロー画像⑥（jpg＝元画像、webp＝ページで使用）
+    ├── hero6.jpg / hero6.webp … ヒーロー画像⑥（jpg＝元画像、webp＝ページで使用）
+    ├── *-thumb.webp … カード・アイコン用の縮小版（hero1-thumb＝トップのカード、hero5-thumb＝記事の団体紹介アイコン など）
+    └── ogp-default.jpg … SNS共有用の共通画像（1200×630。hero1 から作成。専用画像のないページで使用）
 ```
 
 ## メニューバー・フッターの共通化について
@@ -170,6 +173,7 @@ python tools/update_sitemap.py
 上書きすれば差し替わります。
 
 - 推奨サイズ：横 1600〜1920px 程度の横長画像
+- hero1・hero5 を差し替えたときは、縮小版（`hero1-thumb.webp`・`hero5-thumb.webp`）と、hero1 の場合は `ogp-default.jpg` も作り直してください
 - トップのヒーローは6枚が5秒ごとに自動で切り替わります
 - 初期表示を軽くするため、最初に読み込むのは1枚目（hero1）だけです。2枚目以降は `data-src` に書いておき、
   「次に表示する1枚」だけを順番に先読みします（読み込みが終わっていない画像には切り替えず、次の周期まで待ちます）
@@ -201,7 +205,8 @@ python tools/update_sitemap.py
 
 - アイキャッチ・本文写真は **16:9** に切り出した専用画像を使い、本文写真は `<figure class="column-figure">` ＋ キャプション
 - SNS共有用は **1200×630 の jpg**（`*-ogp.jpg`）
-- 一覧・関連記事・トップのカードは、各記事のアイキャッチと同じ画像
+- 一覧・関連記事・トップのカードは、アイキャッチを幅800pxに縮小した `*-thumb.webp`（例：`rmo-eyecatch-thumb.webp`）。
+  カードは小さく表示されるため、大きなアイキャッチをそのまま使わないでください（作り方は「画像の軽量化ルール」）
 
 | 記事 | アイキャッチ | 本文 | OGP |
 | --- | --- | --- | --- |
@@ -209,7 +214,8 @@ python tools/update_sitemap.py
 | article_rtkvrs | rtk-eyecatch（rtk-tractor） | rtk-auto（auto）、rtk-vrs（vrs-station） | rtk-ogp.jpg |
 | article_wataras | wtr-eyecatch（wataras） | wtr-field（hero1） | wtr-ogp.jpg |
 | article_yamadanishiki | ymd_grain | ymd_sakagura_16x9（sakagura）、ymd_sake（締めの引用パネル） | ymd-ogp.jpg |
-| article_kensa | kensa-eyecatch（kensa-sakamai） | kensa-board、../images/yamadanishiki-app | kensa-ogp.jpg |
+| article_kensa | kensa-eyecatch（kensa-sakamai2.jpeg） | kensa-board、../images/yamadanishiki-app | kensa-ogp.jpg |
+| article_tetsu | tetsu-eyecatch（../images/tojo-hari） | tetsu-field（hero6） | tetsu-ogp.jpg |
 
 （　）内は切り出し元の写真です。切り出し元は jpg のみ `article/images/` に保管しています（ページでは使っていません）。
 コラム一覧（`article/index.html`）の上部画像は `photo-02.webp` です。
@@ -221,10 +227,33 @@ python tools/update_sitemap.py
 **記事を追加するとき**は、既存の記事をコピーして中身を差し替え、次の箇所も更新してください。
 
 - `<head>`：title / description / canonical / og:* / twitter:* / 構造化データ（JSON-LD）の見出し・日付・URL
-- `article/index.html`：一覧にカードを追加
-- 他の記事の「あわせて読みたい」：カードを追加（3件程度に絞る）
+- アイキャッチのカード用縮小版 `*-thumb.webp` を作成（「画像の軽量化ルール」）
+- `article/index.html`：一覧にカードを追加（画像は `*-thumb.webp`）
+- 他の記事の「あわせて読みたい」：カードを追加（3件程度に絞る。画像は `*-thumb.webp`）
 - `common.js` のフッター「Column」（→ `python tools/sync_chrome.py` を実行）、`sitemap.xml`
 - トップ `index.html` の「くわしく知る」（必要に応じて）
+
+## 画像の軽量化ルール
+
+表示を速くするため、ページで使う画像は次のサイズ・容量を目安にしています（2026年12月に全体を見直し、画像の合計を約半分にしました）。
+
+| 用途 | 形式・サイズ | 容量の目安 |
+| --- | --- | --- |
+| ヒーロー（トップ） | webp・横 2048px まで | 250KB 以下 |
+| アイキャッチ・本文写真 | webp・横 1200〜1600px（16:9） | 200KB 以下 |
+| カード用（一覧・関連記事・くわしく知る） | `*-thumb.webp`・横 800px | 80KB 程度（細かい模様の写真は 120KB まで） |
+| 団体紹介の丸アイコン | `hero5-thumb.webp`・240×240px | 20KB 以下 |
+| SNS共有用（OGP） | jpg・1200×630px | 200KB 以下 |
+
+- webp の画質（quality）は 70 前後。砂利や稲穂など細かい模様で容量が大きくなる写真は 55〜65 まで下げても見た目はほぼ変わりません。
+- 元の jpg と webp で切り抜き方が違う画像（`yamadanishiki-inaho` など）は、縮小版を **webp から**作ってください（jpg から作ると縦横比が変わります）。
+- スマホで撮った写真（3〜4MB）はそのまま載せず、必ず上の形式に変換してから使います。
+
+作り方の例（Python ＋ Pillow。リポジトリ直下で実行）:
+
+```
+python -c "from PIL import Image; im=Image.open('article/images/xxx-eyecatch.webp'); im.thumbnail((800,800)); im.save('article/images/xxx-eyecatch-thumb.webp', quality=70, method=6)"
+```
 
 ## コンテンツページの追加方法
 
@@ -239,6 +268,25 @@ python tools/update_sitemap.py
    編集後は `python tools/sync_chrome.py` を実行してください（各HTMLの静的メニューにも反映されます）。
 
 3. トップページ `index.html` の「くわしく知る」カードにも、必要に応じて追加
+
+## 英語ページ（/en/）※試験運用
+
+海外の日本酒ファン・酒蔵・輸入業者など、英語で検索する人の入り口として、2026年12月に試験的に2ページを作りました。
+
+| ページ | 狙う検索語 | もとにした日本語ページ |
+| --- | --- | --- |
+| `en/yamadanishiki.html` | What is Yamada Nishiki / Yamadanishiki / sake rice / shinpaku | `yamadanishiki.html` |
+| `en/toku-a-district.html` | Toku-A district / Tojo Yamada Nishiki / muramai | `tojo-yamadanishiki.html` |
+
+- **本体（日本語ページ）からはリンクしていません。** 検索エンジンには `sitemap.xml` で知らせています。
+  英語ページからは、本体のトップ・RMOとは・お問合せ・各コラムへリンクしています（日本語ページには「(Japanese)」と表記）。
+- ヘッダー・フッターは各英語ページに直接書いています。`common.js` と `tools/sync_chrome.py` は `/en/` を扱わないので、
+  メニューを直すときは2ページとも手で直してください（GA4・Clarity・ファビコンのタグも各ページに直接記載）。
+- `<head>` の `hreflang` は英語ページ側だけに書いています。Google は双方向の指定がないと hreflang を使わないため、
+  本格運用に切り替えるときは、対応する日本語ページにも `<link rel="alternate" hreflang="en" ...>` を追加してください。
+- 日本語ページの内容（数字・出典）を直したときは、英語ページの該当箇所も合わせて直してください。
+- 効果の見方：Search Console の「検索パフォーマンス」でページを `/en/` に絞り、表示回数・クエリ・国を数か月追う。
+  反応があれば、高温障害や等級検査のコラムの英語版を追加する。
 
 ## ローカルでの確認方法
 
@@ -261,7 +309,8 @@ GitHub Pages で公開しています（リポジトリ `tojormo/website_lp` の
 1. `python tools/sync_chrome.py`（`common.js` を直したとき）
 2. `python tools/sync_news.py`（`news.json` を直したとき）
 3. `python tools/update_sitemap.py`（コミットの前に毎回）
-4. 使わなくなった画像・PDF は削除する（元画像の jpg は上記ルールのとおり保管）
+4. 新しい画像は「画像の軽量化ルール」のサイズ・容量に収める（カードは `*-thumb.webp`）
+5. 使わなくなった画像・PDF は削除する（元画像の jpg は上記ルールのとおり保管）
 
 ## 補足
 

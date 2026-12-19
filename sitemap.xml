@@ -71,4 +71,13 @@
     <loc>https://tojormo.com/article/article_kensa.html</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
+  <!-- 英語ページ（試験運用。本体からのリンクなし） -->
+  <url>
+    <loc>https://tojormo.com/en/yamadanishiki.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://tojormo.com/en/toku-a-district.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
 </urlset>
