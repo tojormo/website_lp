@@ -45,29 +45,34 @@
 <link rel="stylesheet" href="style.css">
 <style>
 /* =========================================================
-   お問合せページ：Googleフォーム埋め込み用スタイル
+   お問合せページ：自作フォーム（送信先は Googleフォーム）
+   囲みを使わないシンプルな見た目（入力欄は下線のみ）
    ========================================================= */
-.gform-embed{
-  position:relative;
-  width:100%;
-  border:1px solid var(--line,#e4e6e2);
-  border-radius:12px;
-  overflow:hidden;
-  background:var(--white,#fff);
-  box-shadow:0 18px 42px -34px rgba(0,0,0,.45);
-}
-.gform-embed iframe{
-  display:block;
-  width:100%;
-  min-height:1100px;   /* フォームの項目数に応じて調整してください */
-  border:0;
-}
-/* フォームの下に添える注記 */
-.gform-note{
-  margin-top:14px;
-  font-size:.84rem;
-  color:var(--ink-soft,#5f6a63);
-}
+.cform{max-width:none;margin-top:4px;}
+.cform label{margin-bottom:30px;}
+.cform .req,.cform .opt{margin-left:8px;font-size:.72rem;font-weight:500;}
+.cform .req{color:var(--green,#2f7a43);}
+.cform .opt{color:var(--ink-soft,#5f6a63);}
+.cform input,.cform textarea{margin-top:4px;padding:10px 0;border:0;border-bottom:1px solid #c9cdc6;border-radius:0;
+  background:transparent;font-size:.95rem;transition:border-color .3s;}
+.cform input:focus,.cform textarea:focus{border-bottom-color:var(--green,#2f7a43);}
+.cform textarea{min-height:140px;}
+.cform input::placeholder,.cform textarea::placeholder{color:#a9aea7;}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+@media(max-width:640px){.cform .row2{grid-template-columns:1fr;}}
+.cform .err{display:none;margin-top:6px;font-size:.8rem;font-weight:500;color:#b3261e;}
+.cform label.invalid input,.cform label.invalid textarea{border-bottom-color:#b3261e;}
+.cform label.invalid .err{display:block;}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.cform .reply-note{margin:0 0 28px;font-size:.86rem;color:var(--ink-soft,#5f6a63);line-height:1.8;}
+.cform .privacy{margin:0 0 20px;font-size:.8rem;color:var(--ink-soft,#5f6a63);}
+.cform .btn[disabled]{opacity:.6;cursor:wait;transform:none;}
+.cform-status{display:none;margin-top:14px;font-size:.88rem;line-height:1.8;}
+.cform-status.is-error{display:block;color:#b3261e;}
+.cform-done{display:none;padding:8px 0 4px;}
+.cform-done h3{margin:0 0 8px;font-size:1.1rem;color:var(--green-deep,#245e34);}
+.cform-done p{margin:0;color:var(--ink-soft,#5f6a63);font-size:.92rem;line-height:1.9;}
+.gform-note{margin-top:18px;font-size:.8rem;color:var(--ink-soft,#5f6a63);}
 .gform-note a{color:var(--green,#2f7a43);}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -127,26 +132,46 @@
       <h2>お問合せフォーム</h2>
 
       <!-- ============================================================
-           ▼▼▼ Googleフォームの埋め込み ▼▼▼
-           使い方：
-             1. Googleフォームを開き、右上「送信」→「< >（埋め込み HTML）」を選択
-             2. 表示された <iframe ...> をコピー
-             3. 下の <iframe ...> を丸ごと差し替える（src の URL を置き換えるだけでも可）
-                ※ 末尾が「/viewform?embedded=true」になっている共有用URLです
+           自作フォーム → 裏側で Googleフォームに書き込み（README「お問合せフォーム」参照）
+           ・送信先：https://docs.google.com/forms/d/e/1FAIpQLSe3mhJQr_Cekg2DSbexSbFl0TOWzvu6t_jJOeEc8Z-Sl9pMcA/formResponse
+           ・各入力欄の name="entry.数字" が Googleフォームの各質問のIDです。
+             Googleフォームの質問を追加・削除・変更したら、ここも合わせて直してください。
            ============================================================ -->
-      <div class="gform-embed">
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSe3mhJQr_Cekg2DSbexSbFl0TOWzvu6t_jJOeEc8Z-Sl9pMcA/viewform?usp=dialog"
-          title="とうじょうRMO お問合せフォーム"
-          loading="lazy">
-          読み込んでいます…
-        </iframe>
+      <form id="contactForm" class="form cform" novalidate
+            data-action="https://docs.google.com/forms/d/e/1FAIpQLSe3mhJQr_Cekg2DSbexSbFl0TOWzvu6t_jJOeEc8Z-Sl9pMcA/formResponse">
+        <p class="reply-note">ご返信が必要な場合は、<b>お電話番号かメールアドレスのいずれか</b>を必ずご入力ください。</p>
+        <label>お名前<span class="req">必須</span>
+          <input type="text" name="entry.743245665" autocomplete="name" required maxlength="100">
+          <span class="err">お名前を入力してください。</span>
+        </label>
+        <div class="row2">
+          <label>お電話番号<span class="opt">任意</span>
+            <input type="tel" name="entry.469613268" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="例）0795-00-0000">
+            <span class="err">電話番号は数字とハイフンで入力してください。</span>
+          </label>
+          <label>メールアドレス<span class="opt">任意</span>
+            <input type="email" name="entry.197084851" autocomplete="email" maxlength="200" placeholder="例）name@example.com">
+            <span class="err">メールアドレスの形式が正しくありません。</span>
+          </label>
+        </div>
+        <label>お問合せ内容<span class="req">必須</span>
+          <textarea name="entry.326631648" required maxlength="4000" rows="7"></textarea>
+          <span class="err">お問合せ内容を入力してください。</span>
+        </label>
+        <!-- 迷惑送信対策：人には見えない欄。ここに入力があれば送信しない -->
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="privacy">ご入力いただいた内容は、お問合せへの回答のためにのみ使用します。</p>
+        <button type="submit" class="btn">送信する</button>
+        <div class="cform-status" role="alert" aria-live="assertive"></div>
+      </form>
+      <div class="cform-done" id="contactDone" tabindex="-1" role="status" aria-live="polite">
+        <h3>送信しました</h3>
+        <p>お問合せいただき、ありがとうございます。<br>内容を確認のうえ、必要に応じて担当者よりご連絡いたします。</p>
       </div>
 
       <p class="gform-note">
-        フォームが表示されない場合は、
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe3mhJQr_Cekg2DSbexSbFl0TOWzvu6t_jJOeEc8Z-Sl9pMcA/viewform?usp=dialog" target="_blank" rel="noopener">こちら（別ウィンドウで開く）</a>
-        からご入力ください。
+        送信できない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSe3mhJQr_Cekg2DSbexSbFl0TOWzvu6t_jJOeEc8Z-Sl9pMcA/viewform" target="_blank" rel="noopener">Googleフォーム（別ウィンドウで開く）</a>
+        または下記のE-mailからお問合せください。
       </p>
     </div>
     <div class="reveal">
@@ -154,7 +179,7 @@
       <div class="contact-info">
         <div class="row"><b>団体名</b><span>とうじょうRMO</span></div>
         <div class="row"><b>所在地</b><span>〒673-1323 兵庫県加東市岡本247−4</span></div>
-        <div class="row"><b>E-mail</b><span>okamotokouminkan3687@outlook.jp</span></div>
+        <div class="row"><b>E-mail</b><span><a href="mailto:admin@tojormo.com" style="color:var(--green)">admin@tojormo.com</a></span></div>
         <div class="row"><b>SNS</b><span><a href="https://www.instagram.com/kato.agri.japan/" target="_blank" rel="noopener" style="color:var(--green)">Instagram @kato.agri.japan</a></span></div>
       </div>
     </div>
@@ -203,5 +228,45 @@
 </footer>
 <!-- static:end --></div>
 <script src="common.js"></script>
+<script>
+/* お問合せフォーム：入力チェック → Googleフォームへ送信（no-cors のため結果は読めない） */
+(function(){
+  var f=document.getElementById('contactForm'); if(!f) return;
+  var done=document.getElementById('contactDone'), st=f.querySelector('.cform-status'), btn=f.querySelector('button[type=submit]');
+  function field(n){return f.querySelector('[name="'+n+'"]');}
+  function mark(el,bad){el.closest('label').classList.toggle('invalid',bad);return !bad;}
+  function check(){
+    var ok=true, first=null;
+    var name=field('entry.743245665'), tel=field('entry.469613268'), mail=field('entry.197084851'), body=field('entry.326631648');
+    [[name,!name.value.trim()],[body,!body.value.trim()],
+     [tel,tel.value.trim()!=='' && !/^[0-9０-９+()\-ー－\s]{6,20}$/.test(tel.value.trim())],
+     [mail,mail.value.trim()!=='' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())]
+    ].forEach(function(c){ if(!mark(c[0],c[1])){ ok=false; if(!first) first=c[0]; } });
+    if(first) first.focus();
+    return ok;
+  }
+  f.addEventListener('input',function(e){var l=e.target.closest('label'); if(l&&l.classList.contains('invalid')) l.classList.remove('invalid');});
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); st.className='cform-status'; st.textContent='';
+    if(!check()) return;
+    if(field('website').value){ f.hidden=true; done.style.display='block'; return; }  /* 迷惑送信は送らずに完了表示 */
+    var tel=field('entry.469613268').value.trim(), mail=field('entry.197084851').value.trim();
+    if(!tel && !mail && !confirm('お電話番号・メールアドレスが未入力のため、こちらからご返信できません。このまま送信しますか？')) return;
+    var data=new URLSearchParams();
+    f.querySelectorAll('[name^="entry."]').forEach(function(el){ data.append(el.name, el.value.trim()); });
+    btn.disabled=true; btn.textContent='送信中…';
+    fetch(f.dataset.action,{method:'POST',mode:'no-cors',body:data})
+      .then(function(){
+        f.hidden=true; done.style.display='block'; done.focus();
+        if(window.gtag) gtag('event','generate_lead',{form_name:'contact'});
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent='送信する';
+        st.className='cform-status is-error';
+        st.textContent='通信エラーのため送信できませんでした。時間をおいて再度お試しいただくか、下記のGoogleフォームまたはE-mailからお問合せください。';
+      });
+  });
+})();
+</script>
 </body>
 </html>
