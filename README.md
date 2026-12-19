@@ -209,6 +209,7 @@ python tools/update_sitemap.py
 | article_rtkvrs | rtk-eyecatch（rtk-tractor） | rtk-auto（auto）、rtk-vrs（vrs-station） | rtk-ogp.jpg |
 | article_wataras | wtr-eyecatch（wataras） | wtr-field（hero1） | wtr-ogp.jpg |
 | article_yamadanishiki | ymd_grain | ymd_sakagura_16x9（sakagura）、ymd_sake（締めの引用パネル） | ymd-ogp.jpg |
+| article_kensa | kensa-eyecatch（kensa-sakamai） | kensa-board、../images/yamadanishiki-app | kensa-ogp.jpg |
 
 （　）内は切り出し元の写真です。切り出し元は jpg のみ `article/images/` に保管しています（ページでは使っていません）。
 コラム一覧（`article/index.html`）の上部画像は `photo-02.webp` です。
