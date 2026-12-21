@@ -693,3 +693,123 @@ footer{padding:72px 0 32px;}
   .fact-table.stack th{border-bottom:1px solid var(--line);}
   .fact-table.stack td{border-bottom:0;}
 }
+
+/* =========================================================
+   デザイン更新（2026-12）
+   ・全ページ共通のデザイン更新
+   ・囲みを減らし罫線で区切る／
+     四角い細枠ボタン／写真の下に文字を置くカード
+   ・色・写真は従来のまま。文言・見出し構成・meta・構造化データは変えていません。
+   ・元に戻すときは、このブロックを丸ごと削除してください。
+   ========================================================= */
+
+/* ---------- 見出し：文字の太さ・大きさは前回（2026-11）のまま。囲み線だけ外す ---------- */
+.article h2,.column-body h2{border:0;padding:0;margin:64px 0 20px;}
+.article h2:first-child{margin-top:0;}
+
+/* ---------- ヘッダー：細枠の公式LINEボタン ---------- */
+.nav-links .btn-nav{background:transparent;color:var(--green);border:1px solid var(--green);border-radius:0;padding:11px 18px;}
+.nav-links .btn-nav:hover{background:var(--green);color:#fff;}
+.nav-links .btn-nav.current{color:var(--green);}
+
+/* ---------- ヒーロー：スライドの目印を細い線に ---------- */
+.hero-dots{gap:8px;}
+.hero-dots button{width:40px;height:3px;border-radius:0;background:rgba(42,47,44,.25);}
+.hero-dots button:hover{background:rgba(42,47,44,.45);}
+.hero-dots button.active{background:var(--green);}
+@media(min-width:821px){
+  .hero-dots{left:50%;right:auto;bottom:40px;transform:translateX(-50%);}
+}
+
+/* ---------- ボタン：角を立て、細枠に ---------- */
+.btn,.about-links .btn{border-radius:0;}
+body .more-link,.back-link{border-radius:0;border-color:var(--green);color:var(--green);min-width:0;padding:16px 28px;}
+body .more-link:hover,.back-link:hover{background:var(--green);border-color:var(--green);color:#fff;}
+.btn.btn-ghost,.btn.btn-outline,.btn.btn-white{border-radius:0;}
+.btn.btn-ghost{border-color:var(--green);color:var(--green);}
+.cta .btn-ig,.btn-ig{border-radius:0;}
+.btn-ig .ig-icon{border-radius:0;}
+.column-cta .btn.btn-ig{border-color:var(--green);}
+
+/* ---------- 囲みを外して、上罫線で区切る ---------- */
+body .issue,body .key,body .step,.act,.mini-card,body .crisis-card,body .challenge-list li{
+  background:none!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;
+  padding:22px 0 0!important;box-shadow:none!important;transform:none!important;}
+body .step.first{border-top-color:var(--green)!important;}
+body .issue .label,body .crisis-label{color:var(--ink-soft);}
+body .key .ic,body .crisis-icon,.act .ic,body .challenge-list .li-icon{background:none;border:0;border-radius:0;width:auto;height:auto;justify-content:flex-start;color:var(--green);margin-bottom:14px;}
+body .key .no{display:block;font-size:.8rem;color:var(--green);}
+body .step .no{width:auto;height:auto;background:none;border-radius:0;color:var(--green);font-size:1.6rem;line-height:1;margin-bottom:10px;}
+body .step.first .no{background:none;}
+body .keys,body .steps,.acts{gap:44px;}
+body .issue-grid{gap:36px;}
+body .formula span,body .task-chips span,.tags span,.intro .keywords span{border-radius:0;}
+.cards3{gap:36px;}
+
+/* ---------- お知らせ：日付・分類・見出し・矢印の一行 ---------- */
+.news-list{border-top:0;}
+.news-item{display:grid;grid-template-columns:120px 90px minmax(0,1fr) 20px;align-items:center;gap:20px;padding:24px 0;border-bottom:0;border-top:1px solid #dde0da;}
+.news-item:hover{background:none;}
+.news-item .cat{border:0;padding:0;background:none;font-weight:700;color:var(--green);}
+.news-item .title{font-size:.98rem;}
+.news-item::after{content:"→";font-size:1rem;color:var(--ink);justify-self:end;}
+
+/* ---------- 写真カード：写真の下に文字を置く ---------- */
+.menu-grid,.related-grid{gap:40px 32px;}
+.menu-card,.column-card{aspect-ratio:auto!important;border-radius:0;overflow:visible;background:none;box-shadow:none!important;transform:none!important;}
+.menu-card img{position:static;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:0;}
+.menu-card:hover img{transform:none;opacity:.85;}
+.menu-card::after{display:none;}
+.menu-card .menu-body{position:static;padding:20px 0 0;}
+.menu-card h3{color:var(--ink);text-shadow:none;margin-bottom:8px;}
+.menu-card p{color:var(--ink-soft);text-shadow:none;font-size:.88rem;line-height:1.85;}
+.menu-card .go{color:var(--green);}
+.menu-card .card-cat,.list-meta .card-cat{background:none;color:var(--green);padding:0;border-radius:0;font-weight:700;}
+.list-card{border:0;border-radius:0;background:none;}
+.list-card:hover{transform:none;box-shadow:none;}
+.list-card:hover .list-thumb img{transform:none;opacity:.85;}
+.list-thumb{border-radius:0;}
+.list-body{padding:20px 0 0;}
+.list-grid{gap:48px 36px;}
+
+/* ---------- 記事まわり：囲みを薄く ---------- */
+.column-eyecatch,.column-body img,.column-figure.is-overlay,.photo-quote{border-radius:0;}
+.column-cat{background:none;border:0;padding:0;border-radius:0;font-weight:700;}
+.site-intro{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:14px 0;}
+.key-points{background:none;border:0;border-top:2px solid var(--green);border-bottom:1px solid var(--line);border-radius:0;padding:20px 0 6px;}
+.toc{background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:18px 0;}
+.column-body ul,.column-body ol{background:none;border-radius:0;padding:0;}
+.column-body ol{padding-left:1.4em;}
+.column-body .toc ol{padding-left:1.4em;}
+.faq{gap:0;}
+.faq-item{border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0;background:none;}
+.field-note{border:0;border-radius:0;background:var(--gray);padding:28px 30px;}
+.external-link-card{border-radius:0;}
+.about-box{border:0;border-top:2px solid var(--ink);border-radius:0;padding:28px 0 0;}
+.column-cta{border-radius:0;}
+.disclaimer,.act-note,body .warning-message{border-radius:0;}
+.contact-info .row{border-bottom:1px solid var(--line);}
+
+/* ---------- 区切りの太い緑線（トップの「取り組み」の上） ---------- */
+#approach{border-top:10px solid var(--green);}
+
+/* ---------- 残りの囲み・角丸をそろえる ---------- */
+body .warning-message,.act-note{border-left:0;border-top:2px solid var(--green);background:var(--gray);}
+body .cta.final{margin:0;border-radius:0;}
+
+/* ---------- スマホ ---------- */
+@media(max-width:820px){
+  .nav-links .btn-nav{justify-content:center;}
+  .news-item{grid-template-columns:auto auto 1fr;gap:4px 14px;}
+  .news-item .title{grid-column:1/-1;}
+  .news-item::after{display:none;}
+  .menu-grid{grid-template-columns:1fr 1fr;}
+  .menu-card img{aspect-ratio:16/10;}
+  .about-box{grid-template-columns:1fr;}
+}
+@media(max-width:520px){
+  .menu-grid{grid-template-columns:1fr;}
+  .article h2,.column-body h2{margin-top:56px;}
+  .field-note{padding:22px 20px;}
+  .hero-dots button{width:28px;}
+}
